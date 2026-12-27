@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Qvetic — Desktop GUI & Scripting Studio</title>
+  <meta name="description" content="Qvetic is a lightweight desktop GUI and scripting language with Qvetic Studio for Windows.">
+  <style>
+    :root {
+      --bg: #1e1e2e;
+      --panel: #2a2a3c;
+      --panel-2: #232334;
+      --fg: #eaeaf5;
+      --muted: #a6adc8;
+      --accent: #7c3aed;
+      --accent-soft: #a78bfa;
+      --border: #3a3a52;
+      --mint: #6ee7b7;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.55;
+    }
+    a { color: var(--accent-soft); text-decoration: none; }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 0 20px; }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(30, 30, 46, 0.92);
+      position: sticky;
+      top: 0;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 19px;
+      color: var(--fg);
+    }
+    .nav-links { display: flex; gap: 20px; font-size: 14px; }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover { color: var(--fg); }
+    .hero { padding: 68px 0 44px; text-align: center; }
+    .badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      color: var(--accent-soft);
+      font-size: 13px;
+      margin-bottom: 18px;
+    }
+    h1 {
+      margin: 0 0 14px;
+      font-size: clamp(34px, 6vw, 54px);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+    .lead {
+      max-width: 640px;
+      margin: 0 auto 28px;
+      color: var(--muted);
+      font-size: 18px;
+    }
+    .cta-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .btn {
+      display: inline-block;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 15px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--fg);
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .btn-primary:hover { background: #6d28d9; }
+    section { padding: 36px 0; }
+    h2 { margin: 0 0 16px; font-size: 26px; }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .tab {
+      padding: 7px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--muted);
+      font-family: Consolas, monospace;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .tab.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    pre {
+      margin: 0;
+      padding: 18px;
+      border-radius: 12px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      overflow-x: auto;
+      font-family: Consolas, "Cascadia Code", monospace;
+      font-size: 14px;
+      color: var(--mint);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .card code {
+      display: block;
+      font-family: Consolas, monospace;
+      font-size: 13px;
+      color: var(--accent-soft);
+      margin-bottom: 6px;
+      word-break: break-word;
+    }
+    .card p { margin: 0; color: var(--muted); font-size: 14px; }
+    footer {
+      margin-top: 36px;
+      border-top: 1px solid var(--border);
+      padding: 24px 0;
+      color: var(--muted);
+      font-size: 13px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#">
+        <svg width="28" height="28" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <circle cx="30" cy="26" r="16" stroke="#7C3AED" stroke-width="6"/>
+          <path d="M41 37L51 47" stroke="#7C3AED" stroke-width="6" stroke-linecap="round"/>
+          <path d="M23 50L15 55L23 60M41 50L49 55L41 60" stroke="#A78BFA" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Qvetic
+      </a>
+      <nav class="nav-links">
+        <a href="#examples">Examples</a>
+        <a href="#commands">Commands</a>
+        <a href="#install">Install</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="badge">Qvetic Studio v1.0 · .qvt scripts</div>
+      <h1>Build desktop windows with angle brackets and single quotes</h1>
+      <p class="lead">
+        Qvetic pairs a compact GUI scripting syntax with Qvetic Studio for Windows —
+        complete with drawing canvases, inline math, Python blocks, and a custom crash screen.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="QveticSetup.exe" download>Download QveticSetup.exe</a>
+        <a class="btn" href="#commands">Command Library</a>
+      </div>
+    </section>
+
+    <section id="examples">
+      <h2>Examples</h2>
+      <div class="tabs" id="tabs"></div>
+      <pre id="code-view"></pre>
+    </section>
+
+    <section id="commands">
+      <h2>Command Library</h2>
+      <div class="grid">
+        <div class="card"><code>Window&lt;'480'px , '400'px: ...&gt;</code><p>Creates a window with pixel dimensions and inner commands (alias <code>Wind&lt;...&gt;</code>).</p></div>
+        <div class="card"><code>Print: '...':</code><p>Adds a text label inside the current window.</p></div>
+        <div class="card"><code>Text: &lt;'Arial', '20'px, 'bold'&gt;:</code><p>Sets font family, size in px, and style for the preceding label.</p></div>
+        <div class="card"><code>Color: '#A78BFA':</code><p>Applies a color to the preceding widget or window background.</p></div>
+        <div class="card"><code>Print_write&lt;'Consolas', '13'px, 'normal'&gt;:</code><p>Creates a styled text input field.</p></div>
+        <div class="card"><code>Button&lt;'140',px '42'px&gt;</code><p>Adds a clickable button that logs clicks to the window list.</p></div>
+        <div class="card"><code>Switch_button &lt;'140'px , '46'px&gt;:</code><p>Adds an ON/OFF toggle driving a <code>While 'N':</code> or <code>While 'inf':</code> loop.</p></div>
+        <div class="card"><code>Paint_field&lt;'380'px, '240'px&gt;</code><p>Creates a drawing canvas (LMB to draw, RMB to clear).</p></div>
+        <div class="card"><code>Picture&lt;'path', '100'px, '100'px&gt;</code><p>Displays a PNG/GIF/PPM/PGM image scaled to fit.</p></div>
+        <div class="card"><code>Picture_create&lt;'180'px, '130'px&gt;</code><p>Creates a clickable slot to insert an image from disk.</p></div>
+        <div class="card"><code>Calc: '10 + 5 * 2':</code><p>Evaluates <code>+</code>, <code>-</code>, <code>*</code>, <code>/</code> and checks equality with <code>=</code>.</p></div>
+        <div class="card"><code>Py_run: '...' / Py_run&lt;...&gt;</code><p>Runs Python code and redirects stdout into the Qvetic log box.</p></div>
+      </div>
+    </section>
+
+    <section id="install">
+      <h2>Quick Start</h2>
+      <pre>-- Run code inside Qvetic Studio: Ctrl+Enter
+-- Comments start with double minus until end of line
+-- Build from source:
+python -m PyInstaller --onefile --noconsole --icon=qvetic.ico --name Qvetic Qvetic.py</pre>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">qvetic.net · Qvetic Language &amp; Qvetic Studio v1.0</div>
+  </footer>
+
+  <script>
+    const SAMPLES = {
+      "sketchpad.qvt": `-- Qvetic Sketchpad: hold LMB to draw, RMB to clear
+Window<'480'px , '460'px:
+    Print: 'Qvetic Sketchpad':
+    Text: <'Arial', '20'px, 'bold'>:
+    Color: '#A78BFA':
+    Paint_field<'380'px, '240'px>
+    Color: '#A78BFA':
+    Button<'140',px '40'px>
+    Color: '#6366F1':
+>`,
+      "calculator.qvt": `-- Qvetic Calculator: +, -, *, / and equality check '='
+Window<'480'px , '400'px:
+    Print: 'Qvetic Calculator':
+    Text: <'Arial', '20'px, 'bold'>:
+    Color: '#A78BFA':
+    Calc: '10 + 5 * 2':
+    Calc: '100 - 37':
+    Calc: '144 / 12':
+    Calc: '6 * 7 = 42':
+    Py_run: 'print("Calculations complete")':
+>`,
+      "gallery.qvt": `-- Qvetic Gallery: image path and clickable insert slot
+Window<'480'px , '500'px:
+    Print: 'Qvetic Gallery':
+    Text: <'Arial', '20'px, 'bold'>:
+    Color: '#A78BFA':
+    Picture<'C:/Qvetic/logo.png', '100'px, '100'px>
+    Picture_create<'180'px, '130'px>
+    Color: '#3B82F6':
+    Switch_button <'140'px , '44'px>:
+        While '3': Print: 'Gallery ready';
+>`
+    };
+    const tabsEl = document.getElementById("tabs");
+    const codeEl = document.getElementById("code-view");
+    const names = Object.keys(SAMPLES);
+    function selectSample(name) {
+      codeEl.textContent = SAMPLES[name];
+      for (const b of tabsEl.children) {
+        b.classList.toggle("active", b.textContent === name);
+      }
+    }
+    for (const name of names) {
+      const btn = document.createElement("button");
+      btn.className = "tab";
+      btn.textContent = name;
+      btn.onclick = () => selectSample(name);
+      tabsEl.appendChild(btn);
+    }
+    selectSample(names[0]);
+  </script>
+</body>
+</html>
